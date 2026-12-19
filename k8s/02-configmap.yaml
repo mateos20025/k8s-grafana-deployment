@@ -1,0 +1,16 @@
+# Provisiona automáticamente una fuente de datos de prueba (TestData)
+# para que Grafana muestre gráficas sin necesidad de otra base de datos.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: grafana
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: TestData
+        uid: testdata
+        type: grafana-testdata-datasource
+        access: proxy
+        isDefault: true

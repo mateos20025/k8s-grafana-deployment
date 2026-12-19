@@ -1,0 +1,19 @@
+# Service NodePort: expone Grafana fuera del clúster en el puerto 30030.
+# sessionAffinity mantiene al usuario en el mismo pod (cada réplica tiene su propia sesión).
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: grafana
+  labels:
+    app: grafana
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  sessionAffinity: ClientIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+      nodePort: 30030
